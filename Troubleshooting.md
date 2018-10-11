@@ -1,3 +1,19 @@
+## Permission denied when `jupyter kernelspec install`
+
+```console
+$ jupyter kernelspec install --name ocaml-jupyter "$(opam config var share)/jupyter"
+[Errno 13] Permission denied: '/usr/local/share/jupyter'
+Perhaps you want to install with `sudo` or `--user`?
+```
+
+`jupyter kernelspec install` tries to add a kernel to `/usr/local/share/jupyter`, but the directory cannot be accessed by a normal user.
+You have two solutions:
+
+```console
+$ sudo jupyter kernelspec install --name ocaml-jupyter "$(opam config var share)/jupyter" # shared by all users
+$ jupyter kernelspec install --user --name ocaml-jupyter "$(opam config var share)/jupyter" # available only to the current user
+```
+
 ## Permission denied: ~/.local or ~/.jupyter
 
 Error like the following message when saving OCaml notebooks:
