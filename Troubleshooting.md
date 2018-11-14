@@ -1,3 +1,13 @@
+## Before trying other solutions...
+
+Please upgrade ocaml-jupyter kernel. Maybe a new version solves your problem.
+
+```console
+$ opam update
+$ opam upgrade jupyter
+$ jupyter kernelspec install --name ocaml-jupyter "$(opam config var share)/jupyter"
+```
+
 ## Permission denied when `jupyter kernelspec install`
 
 ```console
